@@ -29,10 +29,19 @@ export default function MistakeReview({ mistakes, topicName, onTryAgain, onHome 
               <span className="subtopic-chip">{q.subTopic}</span>
             </div>
 
-            <p className="mistake-question">{q.question}</p>
-
-            {q.type === 'multiple-choice' && q.sentence && (
-              <p className="mistake-sentence">{q.sentence}</p>
+            {q.type === 'multiple-choice' && q.title ? (
+              <>
+                <p className="mistake-question">{q.title}</p>
+                {q.sentence && <p className="mistake-sentence">{q.sentence}</p>}
+                <p className="mistake-question">{q.question}</p>
+              </>
+            ) : (
+              <>
+                <p className="mistake-question">{q.question}</p>
+                {q.type === 'multiple-choice' && q.sentence && (
+                  <p className="mistake-sentence">{q.sentence}</p>
+                )}
+              </>
             )}
 
             <div className="mistake-answer-row">

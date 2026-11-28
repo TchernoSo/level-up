@@ -23,6 +23,8 @@ interface BaseQuestion {
 export interface MultipleChoiceQuestion extends BaseQuestion {
   type: 'multiple-choice'
   question: string
+  /** Story-style questions: a short title shown above the scenario (sentence), with the question asked after it. */
+  title?: string
   sentence?: string
   options: string[]
   correctAnswer: string

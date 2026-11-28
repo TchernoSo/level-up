@@ -15,10 +15,19 @@ export default function MultipleChoiceQuestion({
 }: MultipleChoiceQuestionProps) {
   return (
     <div>
-      <p className="question-text">{question.question}</p>
-
-      {question.sentence && (
-        <blockquote className="question-sentence">{question.sentence}</blockquote>
+      {question.title ? (
+        <>
+          <h3 className="story-title">{question.title}</h3>
+          {question.sentence && <p className="story-scenario">{question.sentence}</p>}
+          <p className="question-text story-question">{question.question}</p>
+        </>
+      ) : (
+        <>
+          <p className="question-text">{question.question}</p>
+          {question.sentence && (
+            <blockquote className="question-sentence">{question.sentence}</blockquote>
+          )}
+        </>
       )}
 
       <div className="options-grid" role="group" aria-label="Answer options">

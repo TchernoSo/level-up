@@ -962,3 +962,28 @@ p  { font-size: 1rem; }
 .topic-card--social-skills::before {
   background: linear-gradient(90deg, var(--primary-dk), var(--primary));
 }
+
+/* ── Story-style questions (title → scenario → question) ── */
+.story-title {
+  color: var(--primary-dk);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+}
+
+.story-scenario {
+  background: var(--primary-lt);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 1.1rem;
+  padding: 0.9rem 1.1rem;
+}
+
+.story-question {
+  margin-bottom: 1rem;
+}
