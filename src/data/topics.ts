@@ -45,5 +45,13 @@ export const topics: Topic[] = [
     description: 'Understand how digits move through place value columns.',
     emoji: '🔢',
   },
+  // Social Skills
+  {
+    id: 'social-stories',
+    subject: 'Social Skills',
+    name: 'Social Stories',
+    description: 'Read short stories about friends, feelings and school life, then choose what to do.',
+    emoji: '💬',
+  },
   // Add new topics here
 ]

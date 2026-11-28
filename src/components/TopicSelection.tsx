@@ -17,9 +17,9 @@ export default function TopicSelection({ topics, onStart }: TopicSelectionProps)
       </div>
 
       {subjects.map((subject) => (
-        <section key={subject} aria-labelledby={`subject-${subject}`} className={`subject-section subject-section--${subject.toLowerCase()}`}>
+        <section key={subject} aria-labelledby={`subject-${subject}`} className={`subject-section subject-section--${subject.toLowerCase().replace(/ /g, '-')}`}>
           <h2 id={`subject-${subject}`} className="subject-section-title">
-            <span aria-hidden="true">{subject === 'English' ? '📖' : '🔢'}</span>
+            <span aria-hidden="true">{subject === 'English' ? '📖' : subject === 'Maths' ? '🔢' : '🤝'}</span>
             {subject}
           </h2>
           <div className="topic-grid">

@@ -7,7 +7,7 @@ interface TopicCardProps {
 
 export default function TopicCard({ topic, onStart }: TopicCardProps) {
   return (
-    <article className={`card topic-card topic-card--${topic.subject.toLowerCase()}`} aria-label={`Topic: ${topic.name}`}>
+    <article className={`card topic-card topic-card--${topic.subject.toLowerCase().replace(/ /g, '-')}`} aria-label={`Topic: ${topic.name}`}>
       <div className="topic-card-emoji" aria-hidden="true">{topic.emoji}</div>
       <h3 className="topic-card-name">{topic.name}</h3>
       <p className="topic-card-desc">{topic.description}</p>

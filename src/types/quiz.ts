@@ -1,4 +1,4 @@
-export type Subject = 'English' | 'Maths'
+export type Subject = 'English' | 'Maths' | 'Social Skills'
 export type Difficulty = 'easy' | 'medium' | 'hard'
 export type DifficultyChoice = Difficulty | 'all'
 

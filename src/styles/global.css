@@ -296,7 +296,8 @@ p  { font-size: 1rem; }
 
 /* Coloured top bar per subject */
 .topic-card--english::before,
-.topic-card--maths::before {
+.topic-card--maths::before,
+.topic-card--social-skills::before {
   content: '';
   position: absolute;
   top: 0;
@@ -951,4 +952,13 @@ p  { font-size: 1rem; }
   .welcome-banner h1 { font-size: 1.4rem; }
 
   .header-tagline { display: none; }
+}
+
+/* ── Social Skills subject ── */
+.subject-section--social-skills .subject-section-title {
+  color: var(--primary-dk);
+}
+
+.topic-card--social-skills::before {
+  background: linear-gradient(90deg, var(--primary-dk), var(--primary));
 }
