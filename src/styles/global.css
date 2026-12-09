@@ -1008,3 +1008,208 @@ p  { font-size: 1rem; }
   margin: 0.5rem 0 0.75rem;
 }
 
+/* ── Points & Prize Wheel ── */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.points-chip {
+  animation: points-pop 0.6s ease;
+  background: var(--accent-y);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--accent-y-dk);
+  color: #3b2a00;
+  font-weight: 800;
+  padding: 0.35rem 0.8rem;
+  white-space: nowrap;
+}
+
+@keyframes points-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.difficulty-card-prize {
+  background: var(--accent-y-lt);
+  border-radius: 999px;
+  color: #8a5a00;
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.6rem;
+}
+
+.prize-teaser {
+  background: var(--accent-y-lt);
+  border: 2px dashed var(--accent-y-dk);
+  border-radius: var(--radius-sm);
+  color: #6b4500;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+}
+
+.prize-card {
+  overflow: hidden;
+  padding: 2rem 1.5rem;
+  position: relative;
+  text-align: center;
+}
+
+.prize-card--hard {
+  background: linear-gradient(180deg, #fff8e1, #fff);
+  border: 3px solid #f5b400;
+}
+
+.prize-title {
+  color: var(--primary-dk);
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.prize-subtitle {
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.prize-wheel-wrap {
+  margin: 0 auto;
+  max-width: 280px;
+  position: relative;
+}
+
+.prize-wheel {
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(91, 31, 200, 0.25));
+  height: auto;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.12, 0.7, 0.1, 1);
+  width: 100%;
+}
+
+.prize-label {
+  fill: #fff;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 900;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 3px;
+}
+
+.prize-pointer {
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-top: 28px solid var(--accent-p);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+  left: 50%;
+  position: absolute;
+  top: -10px;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.prize-spin {
+  background: radial-gradient(circle at 35% 30%, #fff3b0, var(--accent-y) 55%, var(--accent-y-dk));
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  color: #3b2a00;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  height: 78px;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 78px;
+  z-index: 2;
+}
+
+.prize-spin:not(:disabled):hover {
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.prize-spin:not(:disabled) {
+  animation: spin-pulse 1.4s ease-in-out infinite;
+}
+
+.prize-spin:disabled {
+  cursor: default;
+}
+
+.prize-spin:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@keyframes spin-pulse {
+  0%, 100% { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25), 0 0 0 0 rgba(255, 217, 61, 0.7); }
+  50% { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25), 0 0 0 14px rgba(255, 217, 61, 0); }
+}
+
+.prize-result {
+  min-height: 4.5rem;
+  margin-top: 1.25rem;
+}
+
+.prize-hint {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.prize-won {
+  animation: won-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1);
+  background: linear-gradient(135deg, var(--accent-y-dk), var(--accent-p));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.prize-won-sub {
+  color: var(--text);
+  font-weight: 700;
+}
+
+@keyframes won-pop {
+  0% { opacity: 0; transform: scale(0.3); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.prize-confetti {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.prize-confetti span {
+  animation: confetti-fall 1.8s ease-in forwards;
+  border-radius: 2px;
+  height: 14px;
+  opacity: 0;
+  position: absolute;
+  top: -20px;
+  width: 8px;
+}
+
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(520px) rotate(540deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prize-wheel { transition-duration: 0.2s !important; }
+  .prize-spin:not(:disabled),
+  .points-chip,
+  .prize-won,
+  .prize-confetti span { animation: none; }
+}

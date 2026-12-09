@@ -1,4 +1,5 @@
 import type { Screen } from '../types/quiz'
+import { usePoints } from '../utils/points'
 
 interface HeaderProps {
   screen: Screen
@@ -8,6 +9,7 @@ interface HeaderProps {
 
 export default function Header({ screen, topicName, onHome }: HeaderProps) {
   const showBack = screen !== 'home'
+  const points = usePoints()
 
   return (
     <header className="header">
@@ -25,6 +27,10 @@ export default function Header({ screen, topicName, onHome }: HeaderProps) {
             <span className="header-tagline">Level up your learning every day</span>
           </button>
 
+          <div className="header-right">
+            <span className="points-chip" aria-label={`Your points: ${points}`} key={points}>
+              <span aria-hidden="true">⭐</span> {points.toLocaleString('en-GB')}
+            </span>
           {showBack && (
             <button
               className="header-back"
@@ -34,6 +40,7 @@ export default function Header({ screen, topicName, onHome }: HeaderProps) {
               ← {topicName ? 'Topics' : 'Home'}
             </button>
           )}
+          </div>
         </div>
       </div>
     </header>

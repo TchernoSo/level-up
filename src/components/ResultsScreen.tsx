@@ -1,9 +1,12 @@
-import type { Mistake } from '../types/quiz'
+import type { DifficultyChoice, Mistake } from '../types/quiz'
+import { topPrize } from '../utils/points'
+import PrizeWheel from './PrizeWheel'
 
 interface ResultsScreenProps {
   score: number
   total: number
   topicName: string
+  difficulty: DifficultyChoice
   mistakes: Mistake[]
   onReviewMistakes: () => void
   onTryAgain: () => void
@@ -30,11 +33,13 @@ export default function ResultsScreen({
   score,
   total,
   topicName,
+  difficulty,
   mistakes,
   onReviewMistakes,
   onTryAgain,
   onHome,
 }: ResultsScreenProps) {
+  const perfect = total >= 10 && score === total
   return (
     <div className="results-screen">
       <div className="card results-card">
@@ -44,7 +49,14 @@ export default function ResultsScreen({
         </div>
         <p className="results-total">{topicName}</p>
         <p className="results-message">{getMessage(score, total)}</p>
+        {!perfect && (
+          <p className="prize-teaser">
+            🎡 Score 10/10 to unlock the Prize Wheel and win up to <strong>+{topPrize(difficulty)} points</strong>!
+          </p>
+        )}
       </div>
+
+      {perfect && <PrizeWheel difficulty={difficulty} />}
 
       <div className="results-actions">
         {mistakes.length > 0 && (

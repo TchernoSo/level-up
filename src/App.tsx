@@ -99,6 +99,7 @@ export default function App() {
               score={score}
               total={sessionQuestions.length}
               topicName={activeTopic.name}
+              difficulty={activeDifficulty ?? 'all'}
               mistakes={mistakes}
               onReviewMistakes={() => setScreen('mistakes')}
               onTryAgain={handleTryAgain}

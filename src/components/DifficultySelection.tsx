@@ -1,4 +1,5 @@
 import type { DifficultyChoice, Question, Topic } from '../types/quiz'
+import { topPrize } from '../utils/points'
 
 interface DifficultySelectionProps {
   topic: Topic
@@ -41,6 +42,9 @@ export default function DifficultySelection({ topic, questions, onSelect }: Diff
               <span className="difficulty-card-emoji" aria-hidden="true">{level.emoji}</span>
               <span className="difficulty-card-name">{level.label}</span>
               <span className="difficulty-card-desc">{level.desc}</span>
+              {!disabled && (
+                <span className="difficulty-card-prize">🎡 10/10 wins up to +{topPrize(level.id)}</span>
+              )}
               <span className="difficulty-card-count">
                 {disabled ? 'No questions yet' : `${count} question${count === 1 ? '' : 's'} available`}
               </span>
