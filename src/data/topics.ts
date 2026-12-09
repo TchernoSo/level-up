@@ -53,5 +53,12 @@ export const topics: Topic[] = [
     description: 'Read short stories about friends, feelings and school life, then choose what to do.',
     emoji: '💬',
   },
+  {
+    id: 'feelings-faces',
+    subject: 'Social Skills',
+    name: 'Feelings Faces',
+    description: 'Look closely at a face and work out how the person is feeling.',
+    emoji: '😊',
+  },
   // Add new topics here
 ]

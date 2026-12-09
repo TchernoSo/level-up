@@ -1,3 +1,4 @@
+import FeelingFace from './FeelingFace'
 import type { Mistake } from '../types/quiz'
 
 interface MistakeReviewProps {
@@ -43,6 +44,8 @@ export default function MistakeReview({ mistakes, topicName, onTryAgain, onHome 
                 )}
               </>
             )}
+
+            {q.type === 'multiple-choice' && q.face && <FeelingFace name={q.face} size="small" />}
 
             <div className="mistake-answer-row">
               <span className="answer-chip yours" aria-label="Your answer">

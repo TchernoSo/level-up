@@ -1,3 +1,5 @@
+import type { FaceName } from '../data/faces'
+
 export type Subject = 'English' | 'Maths' | 'Social Skills'
 export type Difficulty = 'easy' | 'medium' | 'hard'
 export type DifficultyChoice = Difficulty | 'all'
@@ -26,6 +28,8 @@ export interface MultipleChoiceQuestion extends BaseQuestion {
   /** Story-style questions: a short title shown above the scenario (sentence), with the question asked after it. */
   title?: string
   sentence?: string
+  /** Feelings Faces: the cartoon face to show with the question. */
+  face?: FaceName
   options: string[]
   correctAnswer: string
 }

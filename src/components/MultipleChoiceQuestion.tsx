@@ -1,4 +1,5 @@
 import type { MultipleChoiceQuestion as MCQ } from '../types/quiz'
+import FeelingFace from './FeelingFace'
 
 interface MultipleChoiceQuestionProps {
   question: MCQ
@@ -19,11 +20,13 @@ export default function MultipleChoiceQuestion({
         <>
           <h3 className="story-title">{question.title}</h3>
           {question.sentence && <p className="story-scenario">{question.sentence}</p>}
+          {question.face && <FeelingFace name={question.face} />}
           <p className="question-text story-question">{question.question}</p>
         </>
       ) : (
         <>
           <p className="question-text">{question.question}</p>
+          {question.face && <FeelingFace name={question.face} />}
           {question.sentence && (
             <blockquote className="question-sentence">{question.sentence}</blockquote>
           )}

@@ -4,6 +4,7 @@ import { mathsQuestions } from './maths-questions'
 import { spellingQuestions } from './spelling-questions'
 import { capitalsQuestions } from './capitals-questions'
 import { socialQuestions } from './social-questions'
+import { feelingsQuestions } from './feelings-questions'
 
 export const allQuestions: Question[] = [
   ...englishQuestions,
@@ -11,4 +12,5 @@ export const allQuestions: Question[] = [
   ...spellingQuestions,
   ...capitalsQuestions,
   ...socialQuestions,
+  ...feelingsQuestions,
 ]
