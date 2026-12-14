@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { DifficultyChoice } from '../types/quiz'
-import { PRIZES, addPoints } from '../utils/points'
+import { PRIZES, addPoints, type Slice } from '../utils/points'
 
 interface PrizeWheelProps {
   difficulty: DifficultyChoice
@@ -32,10 +32,37 @@ const at = (deg: number, r = R) => {
   return [r * Math.sin(rad), -r * Math.cos(rad)]
 }
 
+/** Each slice's start and end angle (degrees clockwise from the top), sized by weight. */
+function toArcs(slices: Slice[]) {
+  const total = slices.reduce((t, s) => t + s.weight, 0)
+  const ends = slices.map((_, i) => (slices.slice(0, i + 1).reduce((t, s) => t + s.weight, 0) / total) * 360)
+  return slices.map((s, i) => {
+    const start = i === 0 ? 0 : ends[i - 1]
+    return { ...s, start, end: ends[i], mid: (start + ends[i]) / 2, size: ends[i] - start }
+  })
+}
+
+type Arc = ReturnType<typeof toArcs>[number]
+
+/** Picks a slice at random: bigger slices are more likely, matching what the wheel shows. */
+function pickArc(arcs: Arc[]) {
+  let r = Math.random() * arcs.reduce((t, a) => t + a.weight, 0)
+  for (const a of arcs) {
+    if (r < a.weight) return a
+    r -= a.weight
+  }
+  return arcs[arcs.length - 1]
+}
+
+/** Total turn so the slice stops under the top pointer, with a little wobble inside the slice. */
+function spinTo(arc: Arc) {
+  const jitter = (Math.random() - 0.5) * arc.size * 0.6
+  return 360 * 6 + (360 - arc.mid) + jitter
+}
+
 export default function PrizeWheel({ difficulty }: PrizeWheelProps) {
-  const prizes = PRIZES[difficulty]
   const colours = COLOURS[difficulty]
-  const seg = 360 / prizes.length
+  const arcs = toArcs(PRIZES[difficulty])
   const [rotation, setRotation] = useState(0)
   const [phase, setPhase] = useState<'ready' | 'spinning' | 'won'>('ready')
   const [won, setWon] = useState<number | null>(null)
@@ -45,16 +72,13 @@ export default function PrizeWheel({ difficulty }: PrizeWheelProps) {
 
   function spin() {
     if (phase !== 'ready') return
-    const index = Math.floor(Math.random() * prizes.length)
-    const jitter = (Math.random() - 0.5) * seg * 0.6
-    const mid = index * seg + seg / 2
-    // Turn 6 full times, then stop with the chosen segment under the pointer at the top.
-    setRotation(360 * 6 + (360 - mid) + jitter)
+    const arc = pickArc(arcs)
+    setRotation(spinTo(arc))
     setPhase('spinning')
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     timer.current = window.setTimeout(() => {
-      addPoints(prizes[index])
-      setWon(prizes[index])
+      if (arc.value > 0) addPoints(arc.value)
+      setWon(arc.value)
       setPhase('won')
     }, reduceMotion ? 300 : SPIN_MS + 200)
   }
@@ -78,26 +102,39 @@ export default function PrizeWheel({ difficulty }: PrizeWheelProps) {
           }}
         >
           <circle r="128" fill="#fff" stroke="var(--primary-dk)" strokeWidth="6" />
-          {prizes.map((p, i) => {
-            const [x1, y1] = at(i * seg)
-            const [x2, y2] = at((i + 1) * seg)
-            const mid = i * seg + seg / 2
+          {arcs.map((a, i) => {
+            const [x1, y1] = at(a.start)
+            const [x2, y2] = at(a.end)
+            const nothing = a.value === 0
+            const small = a.size < 50
             return (
-              <g key={p}>
-                <path d={`M0,0 L${x1},${y1} A${R},${R} 0 0 1 ${x2},${y2} Z`} fill={colours[i % colours.length]} stroke="#fff" strokeWidth="3" />
-                <text
-                  transform={`rotate(${mid}) translate(0 ${-R * 0.62})`}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  className="prize-label"
-                >
-                  +{p}
-                </text>
+              <g key={i}>
+                <path
+                  d={`M0,0 L${x1},${y1} A${R},${R} 0 ${a.size > 180 ? 1 : 0} 1 ${x2},${y2} Z`}
+                  fill={nothing ? '#cbd5e1' : colours[i % colours.length]}
+                  stroke="#fff"
+                  strokeWidth="3"
+                />
+                {nothing ? (
+                  <text transform={`rotate(${a.mid}) translate(0 ${-R * 0.6})`} textAnchor="middle" className="prize-label prize-label--none">
+                    <tspan x="0" dy="-0.2em">No</tspan>
+                    <tspan x="0" dy="1.1em">points</tspan>
+                  </text>
+                ) : (
+                  <text
+                    transform={`rotate(${a.mid}) translate(0 ${-R * (small ? 0.7 : 0.62)})`}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    className={`prize-label${small ? ' prize-label--small' : ''}`}
+                  >
+                    +{a.value}
+                  </text>
+                )}
               </g>
             )
           })}
-          {Array.from({ length: prizes.length * 2 }, (_, i) => {
-            const [x, y] = at(i * (seg / 2), 124)
+          {arcs.map((a, i) => {
+            const [x, y] = at(a.start, 124)
             return <circle key={i} cx={x} cy={y} r="3.5" fill="#fff" />
           })}
         </svg>
@@ -112,7 +149,7 @@ export default function PrizeWheel({ difficulty }: PrizeWheelProps) {
       </div>
 
       <div className="prize-result" role="status" aria-live="polite">
-        {phase === 'won' && won !== null && (
+        {phase === 'won' && won !== null && won > 0 && (
           <>
             <div className="prize-confetti" aria-hidden="true">
               {CONFETTI.map((c, i) => (
@@ -124,6 +161,12 @@ export default function PrizeWheel({ difficulty }: PrizeWheelProps) {
             </div>
             <p className="prize-won">+{won} points!</p>
             <p className="prize-won-sub">Added to your total. Amazing work! ⭐</p>
+          </>
+        )}
+        {phase === 'won' && won === 0 && (
+          <>
+            <p className="prize-none">No points this time 🙈</p>
+            <p className="prize-won-sub">A perfect 10/10 is still brilliant. Get another 10/10 for another spin!</p>
           </>
         )}
         {phase === 'ready' && <p className="prize-hint">Press SPIN to try your luck!</p>}

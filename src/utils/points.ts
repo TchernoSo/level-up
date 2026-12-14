@@ -1,16 +1,32 @@
 import { useSyncExternalStore } from 'react'
 import type { DifficultyChoice } from '../types/quiz'
 
-// Prize Wheel values: only awarded for a perfect 10/10.
-export const PRIZES: Record<DifficultyChoice, number[]> = {
-  easy: [5, 10, 15, 20],
-  medium: [10, 20, 30, 40, 50],
-  hard: [100, 200, 300, 400],
-  // "All Levels" mixes every difficulty, so it uses the Medium wheel
-  all: [10, 20, 30, 40, 50],
+/** One slice of the Prize Wheel. value 0 = "No points this time". weight = slice size (and chance). */
+export interface Slice {
+  value: number
+  weight: number
 }
 
-export const topPrize = (d: DifficultyChoice) => Math.max(...PRIZES[d])
+const even = (values: number[]): Slice[] => values.map((value) => ({ value, weight: 1 }))
+
+// Prize Wheel slices: only spun after a perfect 10/10.
+export const PRIZES: Record<DifficultyChoice, Slice[]> = {
+  easy: even([5, 10, 15, 20]),
+  medium: even([10, 20, 30, 40, 50]),
+  // Hard: +300 and +400 are half-size slices, making room for two "No points" slices
+  hard: [
+    { value: 100, weight: 2 },
+    { value: 0, weight: 2 },
+    { value: 300, weight: 1 },
+    { value: 200, weight: 2 },
+    { value: 0, weight: 2 },
+    { value: 400, weight: 1 },
+  ],
+  // "All Levels" mixes every difficulty, so it uses the Medium wheel
+  all: even([10, 20, 30, 40, 50]),
+}
+
+export const topPrize = (d: DifficultyChoice) => Math.max(...PRIZES[d].map((s) => s.value))
 
 const KEY = 'levelup-points'
 const EVENT = 'levelup-points-change'

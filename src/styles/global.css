@@ -1213,3 +1213,25 @@ p  { font-size: 1rem; }
   .prize-won,
   .prize-confetti span { animation: none; }
 }
+
+.prize-label--small {
+  font-size: 17px;
+}
+
+.prize-label--none {
+  fill: #475569;
+  font-size: 15px;
+  stroke: none;
+}
+
+.prize-none {
+  animation: won-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1);
+  color: #475569;
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prize-none { animation: none; }
+}
