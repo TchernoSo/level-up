@@ -56,7 +56,7 @@ export const topics: Topic[] = [
   {
     id: 'feelings-faces',
     subject: 'Social Skills',
-    name: 'Feelings Faces',
+    name: 'Feelings',
     description: 'Look closely at a face and work out how the person is feeling.',
     emoji: '😊',
   },
