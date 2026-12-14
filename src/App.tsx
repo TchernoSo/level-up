@@ -33,7 +33,9 @@ export default function App() {
     const pool = allQuestions.filter(
       (q) => q.topic === topic.id && (difficulty === 'all' || q.difficulty === difficulty)
     )
-    const selected = pickSessionQuestions(pool, QUESTIONS_PER_SESSION, `${topic.id}:${difficulty}`, shuffle)
+    const picked = pickSessionQuestions(pool, QUESTIONS_PER_SESSION, `${topic.id}:${difficulty}`, shuffle)
+    // Shuffle the answer options every game, so the right answer's position can't be memorised
+    const selected = picked.map((q) => (q.type === 'multiple-choice' ? { ...q, options: shuffle(q.options) } : q))
     setActiveTopic(topic)
     setActiveDifficulty(difficulty)
     setSessionQuestions(selected)
