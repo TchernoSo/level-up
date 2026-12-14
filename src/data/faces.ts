@@ -17,6 +17,20 @@ export const FACES = {
   // Hard-level look-alikes
   excited:      { brows: [-12, -12], eyes: { type: 'wide', py: -1 }, mouth: { type: 'grin' }, extras: ['blush'] },
   politeSmile:  { brows: [1, 1], eyes: { lid: [5, 5] }, mouth: { type: 'curve', k: 12, w: 22 } },
+  // Extra faces and variants (Dec 2026)
+  laughing:     { brows: [-4, -4], eyes: { type: 'squeeze' }, mouth: { type: 'laugh' }, extras: ['blush'] },
+  crying:       { brows: [6, -10], eyes: { type: 'squeeze' }, mouth: { type: 'wail' }, extras: ['tears'] },
+  furious:      { brows: [-8, 13], eyes: { lid: [3, 14] }, mouth: { type: 'shout' }, extras: ['red'] },
+  shocked:      { brows: [-17, -17], eyes: { type: 'wide' }, mouth: { type: 'o', rx: 16, ry: 20 } },
+  terrified:    { brows: [-6, -16], eyes: { type: 'wide', py: 3 }, mouth: { type: 'scared' }, extras: ['sweat', 'pale'] },
+  tired:        { brows: [4, 4], eyes: { type: 'shut' }, mouth: { type: 'o', rx: 11, ry: 15 }, extras: ['bags'] },
+  cheerful:     { brows: [-3, -3], eyes: { type: 'happy' }, mouth: { type: 'curve', k: 22, w: 28 }, extras: ['blush', 'crinkle'] },
+  downcast:     { brows: [6, -9], eyes: { py: 7, lid: [11, 5] }, mouth: { type: 'curve', k: -20, w: 22 } },
+  annoyed:      { brows: [-2, 7], eyes: { px: 4, lid: [9, 11] }, mouth: { type: 'pout' } },
+  nervous:      { brows: [2, -9], eyes: { px: 5 }, mouth: { type: 'grimace' }, extras: ['sweat'] },
+  thinking:     { tilt: 6, brows: { l: [0, 1], r: [-9, -6] }, eyes: { px: -5, py: -6 }, mouth: { type: 'hmm' } },
+  silly:        { brows: { l: [-6, -4], r: [-2, -2] }, eyes: { l: { type: 'squeeze' }, r: {} }, mouth: { type: 'tongue' }, extras: ['blush'] },
+  relieved:     { brows: [2, -7], eyes: { type: 'shut' }, mouth: { type: 'curve', k: 12, w: 22 }, extras: ['sweat'] },
 } satisfies Record<string, FaceSpec>
 
 export type FaceName = keyof typeof FACES
