@@ -47,4 +47,4 @@ export interface Mistake {
   userAnswer: string
 }
 
-export type Screen = 'home' | 'difficulty' | 'quiz' | 'results' | 'mistakes'
+export type Screen = 'home' | 'difficulty' | 'quiz' | 'results' | 'mistakes' | 'library' | 'story'

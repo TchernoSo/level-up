@@ -1,10 +1,13 @@
 import type { DifficultyChoice, Question, Topic } from '../types/quiz'
 import { topPrize } from '../utils/points'
+import { ourStories, STORY_GOAL } from '../data/our-stories'
 
 interface DifficultySelectionProps {
   topic: Topic
   questions: Question[]
   onSelect: (difficulty: DifficultyChoice) => void
+  /** Shown only on Social Stories: opens the 77 Social Stories reading library */
+  onOpenLibrary?: () => void
 }
 
 const LEVELS: Array<{ id: DifficultyChoice; label: string; emoji: string; desc: string }> = [
@@ -14,7 +17,7 @@ const LEVELS: Array<{ id: DifficultyChoice; label: string; emoji: string; desc: 
   { id: 'all', label: 'All Levels', emoji: '🎲', desc: 'A mix of everything' },
 ]
 
-export default function DifficultySelection({ topic, questions, onSelect }: DifficultySelectionProps) {
+export default function DifficultySelection({ topic, questions, onSelect, onOpenLibrary }: DifficultySelectionProps) {
   const countFor = (level: DifficultyChoice) =>
     level === 'all' ? questions.length : questions.filter((q) => q.difficulty === level).length
 
@@ -51,6 +54,15 @@ export default function DifficultySelection({ topic, questions, onSelect }: Diff
             </button>
           )
         })}
+        {onOpenLibrary && (
+          <button className="card difficulty-card difficulty-card--library" onClick={onOpenLibrary} aria-label="Open 77 Social Stories to read">
+            <span className="difficulty-card-emoji" aria-hidden="true">📖</span>
+            <span className="difficulty-card-name">77 Social Stories</span>
+            <span className="difficulty-card-desc">Our own stories to read together</span>
+            <span className="difficulty-card-prize difficulty-card-prize--read">Just read, no quiz</span>
+            <span className="difficulty-card-count">{ourStories.length} of {STORY_GOAL} written</span>
+          </button>
+        )}
       </div>
     </div>
   )

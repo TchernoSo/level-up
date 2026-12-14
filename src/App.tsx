@@ -13,6 +13,8 @@ import DifficultySelection from './components/DifficultySelection'
 import QuizCard from './components/QuizCard'
 import ResultsScreen from './components/ResultsScreen'
 import MistakeReview from './components/MistakeReview'
+import StoryLibrary from './components/StoryLibrary'
+import StoryReader from './components/StoryReader'
 
 const QUESTIONS_PER_SESSION = 10
 
@@ -23,6 +25,7 @@ export default function App() {
   const [sessionQuestions, setSessionQuestions] = useState<Question[]>([])
   const [score, setScore] = useState(0)
   const [mistakes, setMistakes] = useState<Mistake[]>([])
+  const [storyIndex, setStoryIndex] = useState(0)
 
   const chooseTopic = useCallback((topic: Topic) => {
     setActiveTopic(topic)
@@ -84,6 +87,7 @@ export default function App() {
               topic={activeTopic}
               questions={allQuestions.filter((q) => q.topic === activeTopic.id)}
               onSelect={(difficulty) => startQuiz(activeTopic, difficulty)}
+              onOpenLibrary={activeTopic.id === 'social-stories' ? () => setScreen('library') : undefined}
             />
           )}
 
@@ -107,6 +111,20 @@ export default function App() {
               onTryAgain={handleTryAgain}
               onHome={goHome}
             />
+          )}
+
+          {screen === 'library' && (
+            <StoryLibrary
+              onOpen={(i) => {
+                setStoryIndex(i)
+                setScreen('story')
+              }}
+              onBack={() => setScreen('difficulty')}
+            />
+          )}
+
+          {screen === 'story' && (
+            <StoryReader index={storyIndex} onNavigate={setStoryIndex} onBack={() => setScreen('library')} />
           )}
 
           {screen === 'mistakes' && activeTopic && (
