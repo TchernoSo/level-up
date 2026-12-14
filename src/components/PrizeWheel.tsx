@@ -10,7 +10,7 @@ const COLOURS: Record<DifficultyChoice, string[]> = {
   easy: ['#22c55e', '#facc15', '#38bdf8', '#f472b6'],
   medium: ['#7c2ff0', '#ff4b8b', '#f59e0b', '#14b8a6', '#3b82f6'],
   hard: ['#b45309', '#7c2ff0', '#dc2626', '#0f766e'],
-  all: ['#7c2ff0', '#ff4b8b', '#f59e0b', '#14b8a6', '#3b82f6'],
+  all: ['#7c2ff0', '#ff4b8b', '#f59e0b', '#14b8a6'],
 }
 
 const LEVEL_NAME: Record<DifficultyChoice, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard', all: 'All Levels' }

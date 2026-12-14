@@ -13,17 +13,10 @@ const even = (values: number[]): Slice[] => values.map((value) => ({ value, weig
 export const PRIZES: Record<DifficultyChoice, Slice[]> = {
   easy: even([5, 10, 15, 20]),
   medium: even([10, 20, 30, 40, 50]),
-  // Hard: +300 and +400 are half-size slices, making room for two "No points" slices
-  hard: [
-    { value: 100, weight: 2 },
-    { value: 0, weight: 2 },
-    { value: 300, weight: 1 },
-    { value: 200, weight: 2 },
-    { value: 0, weight: 2 },
-    { value: 400, weight: 1 },
-  ],
-  // "All Levels" mixes every difficulty, so it uses the Medium wheel
-  all: even([10, 20, 30, 40, 50]),
+  // Hard: six equal slices, so every result has the same 1-in-6 chance
+  hard: even([100, 0, 300, 200, 0, 400]),
+  // All Levels: six equal slices, so every result has the same 1-in-6 chance
+  all: even([50, 0, 250, 100, 0, 500]),
 }
 
 export const topPrize = (d: DifficultyChoice) => Math.max(...PRIZES[d].map((s) => s.value))
